@@ -1,26 +1,225 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
+/*
+  ============================================================================
+  THE NAWAAB'S RESTAURANT — Design System (Royal Black & Gold Theme)
+  Strict 4-Color Palette:
+    Gold:        #F7A61F (Vibrant Logo Gold)
+    Gold Deep:   #C47608 (Shade for depth)
+    Charcoal:    #111111 (Deep Black)
+    Cream:       #F9F3E3 (Warm Background Neutral)
+    Warm White:  #FDFAF4 (Off-white for Card elements)
+  ============================================================================
+*/
+
+@theme {
+  --font-sans: var(--font-lato), sans-serif;
+  --font-display: var(--font-playfair), serif;
+  --font-cursive: var(--font-playball), cursive;
+
+  --color-gold: #F7A61F;
+  --color-gold-2: #C47608;
+  --color-maroon: #111111; /* Fallback alias mapping to Deep Charcoal */
+  --color-charcoal: #111111;
+  --color-cream: #F9F3E3;
+  --color-warm-white: #FDFAF4;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+
+  --radius-lg: 0.75rem;
+
+  --shadow-luxe: 0 30px 60px -15px rgba(17, 17, 17, 0.25);
+  --shadow-gold: 0 20px 45px -20px rgba(247, 166, 31, 0.45);
 }
 
+:root, html, body {
+  --background: #F9F3E3;
+  --foreground: #111111;
+  --card: #FDFAF4;
+  --card-foreground: #111111;
+  --border: rgba(247, 166, 31, 0.15);
+  --ring: #F7A61F;
+  color-scheme: light;
+}
+
+/* Force dark-mode media preferences to respect our custom branding colors */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root, html, body {
+    --background: #F9F3E3;
+    --foreground: #111111;
+    --card: #FDFAF4;
+    --card-foreground: #111111;
+    --border: rgba(247, 166, 31, 0.15);
+    --ring: #F7A61F;
+    color-scheme: light;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Dark sections: Charcoal background, Cream text, Gold accents */
+.dark-section {
+  --background: #111111;
+  --foreground: #F9F3E3;
+  --card: rgba(253, 250, 244, 0.05); /* very subtle cream tint */
+  --card-foreground: #F9F3E3;
+  --border: rgba(247, 166, 31, 0.25); /* gold-tinted border */
+  color-scheme: dark;
 }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: rgba(247, 166, 31, 0.25);
+    color: #111111;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Nawaab decorative utilities
+   ---------------------------------------------------------------------------- */
+
+/* Gold, thin, letter-spaced eyebrow label */
+.eyebrow {
+  @apply font-sans text-xs font-bold uppercase tracking-[0.3em] text-gold;
+}
+
+/* Gold uppercase serif divider rule with a centered word/icon */
+.divider {
+  @apply flex items-center justify-center gap-4 text-center;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 6rem;
+  background: linear-gradient(
+    to var(--divider-dir, right),
+    transparent,
+    #F7A61F 60%,
+    transparent
+  );
+}
+.divider::after {
+  --divider-dir: left;
+}
+
+/* Thin gold hairline used under section titles */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #F7A61F 50%,
+    transparent
+  );
+}
+
+/* Mughal-arch top clip for images or cards */
+.arch-top {
+  border-top-left-radius: 9999px 50%;
+  border-top-right-radius: 9999px 50%;
+}
+
+/* Faint gold inner frame for premium blocks */
+.gold-frame {
+  position: relative;
+}
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(247, 166, 31, 0.35);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Gradient for key brand headings */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFE082, #F7A61F 60%, #C47608);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+   Premium flourishes
+   ---------------------------------------------------------------------------- */
+
+/* Subtle grain / paper texture overlay for depth on cream backgrounds */
+.bg-paper {
+  background-color: #F9F3E3;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(247, 166, 31, 0.04), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(247, 166, 31, 0.03), transparent 35%);
+}
+
+/* Decorative corner ornaments (used on hero & dark cards) */
+.corner-ornament {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(247, 166, 31, 0.4);
+  pointer-events: none;
+}
+.corner-ornament.tl { top: 16px; left: 16px; border-right: 0; border-bottom: 0; }
+.corner-ornament.tr { top: 16px; right: 16px; border-left: 0; border-bottom: 0; }
+.corner-ornament.bl { bottom: 16px; left: 16px; border-right: 0; border-top: 0; }
+.corner-ornament.br { bottom: 16px; right: 16px; border-left: 0; border-top: 0; }
+
+/* Soft ken-burns / slow zoom for hero imagery */
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
+}
+.animate-ken-burns {
+  animation: ken-burns 20s ease-out infinite alternate;
+}
+
+/* Slow shimmer sweep for gold accents on hover */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-gold {
+  background: linear-gradient(
+    110deg,
+    #F7A61F 0%, #F7A61F 40%,
+    #FFE082 50%, #F7A61F 60%, #F7A61F 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Reveal-on-scroll base state (paired with framer-motion or IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hide scrollbar but keep scroll (used on horizontal tab strips) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
